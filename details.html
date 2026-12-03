@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anime Details - ANIME WORLD</title>
+<style>
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gallery img {
+    width: 140px;
+    height: 190px;
+    object-fit: cover;
+    border: 2px solid red;
+    border-radius: 10px;
+}
+</style>  
+</head>
+
+<body style="background:#0b0b0b; color:white; text-align:center;">
+
+    <h1 style="color:red;">ANIME WORLD</h1>
+
+    <h2 id="animeName">Anime Details</h2>
+<div id="animeGallery">
+    <h2>Anime Gallery</h2>
+    <div class="gallery">
+      <img 
+src="https://placehold.co/300x400?text=Tanjiro+Kamado"
+alt="Tanjiro Kamado"
+width="200"
+>
+>
+<img src="https://placehold.co/200x280?text=Nezuko" alt="Nezuko">
+<img src="https://placehold.co/200x280?text=Zenitsu" alt="Zenitsu">
+<img src="https://placehold.co/200x280?text=Inosuke" alt="Inosuke">
+    </div>
+</div>
+    <p id="animeInfo">
+      
+    </p>
+
+    <a href="index.html" style="color:red;">
+        Back to Home
+    </a>
+
+    <script>
+        let params = new URLSearchParams(window.location.search);
+        let anime = params.get("anime");
+
+        let name = "";
+        let info = "";
+      let gallery = "";
+
+   if (anime === "demon-slayer") {gallery = `
+   <img 
+src="https://placehold.co/300x400?text=Tanjiro"
+alt="Tanjiro Kamado"
+>
+   <img src="https://placehold.co/200x280?text=Nezuko" alt="Nezuko">
+    <img src="https://placehold.co/200x280?text=Zenitsu" alt="Zenitsu">
+    <img src="https://placehold.co/200x280?text=Inosuke" alt="Inosuke">
+    `;
+  name = "Demon Slayer";
+                                  
+    info = `
+    Release Year: 2019
+
+    Genre: Action, Fantasy
+
+    Main Character: Tanjiro Kamado
+
+    Story:
+    Tanjiro Kamado begins a journey
+    to save his sister Nezuko and
+    fight against demons.
+    `;
+   }
+
+        else if (anime === "attack-on-titan") {gallery = `
+<img src="https://placehold.co/200x280?text=Eren" alt="Eren">
+<img src="https://placehold.co/200x280?text=Mikasa" alt="Mikasa">
+<img src="https://placehold.co/200x280?text=Armin" alt="Armin">
+<img src="https://placehold.co/200x280?text=Levi" alt="Levi">
+`;
+    name = "Attack on Titan";
+
+    info = `
+    Release Year: 2013
+
+    Genre: Action, Dark Fantasy
+
+    Main Character: Eren Yeager
+
+    Story:
+    Humanity lives behind huge walls
+    to protect themselves from Titans.
+    `;
+        }
+
+        else if (anime === "naruto") {gallery = `
+<img src="https://placehold.co/200x280?text=Naruto" alt="Narutoe">
+<img src="https://placehold.co/200x280?text=Sasuke" alt="Sasuke">
+<img src="https://placehold.co/200x280?text=Sakura" alt="Sakura">
+<img src="https://placehold.co/200x280?text=Kakashi" alt="Kakashi">
+`;
+    name = "Naruto";
+
+    info = `
+    Release Year: 2002
+
+    Genre: Action, Adventure
+
+    Main Character: Naruto Uzumaki
+
+    Story:
+    Naruto is a young ninja who dreams
+    of becoming the strongest leader
+    of his village.
+    `;
+        }
+
+        document.getElementById("animeName").innerText = name;
+        document.getElementById("animeInfo").innerText = info;
+      document.querySelector(".gallery").innerHTML = gallery;
+    </script>
+
+</body>
+</html>
