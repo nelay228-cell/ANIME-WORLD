@@ -3,24 +3,119 @@
 <head>
     <title>Anime Details - ANIME WORLD</title>
 <style>
+
+  body {
+    background: linear-gradient(135deg, #050510, #10102b, #200b20);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+  }
+  body {
+    background-attachment: fixed;
+}
+
+h2 {
+    color: #00ccff;
+    text-shadow: 0 0 10px #0088ff;
+}
+  
 .gallery {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 140px);
     justify-content: center;
     gap: 10px;
 }
-
+  
+.gallery img + p {
+    color: #00ccff;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px #0088ff;
+}
+  
 .gallery img {
     width: 140px;
     height: 190px;
     object-fit: cover;
-    border: 2px solid red;
-    border-radius: 10px;
+    border: 2px solid #00ccff;
+    border-radius: 15px;
+    margin: 10px;
+    box-shadow: 0 0 15px #0088ff;
+    transition: 0.3s;
 }
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+  textarea {
+    width: 80%;
+    padding: 12px;
+    border-radius: 10px;
+    background: #15152b;
+    color: white;
+    border: 2px solid #00ccff;
+    font-size: 16px;
+}
+
+button {
+    background: #008cff;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ccff;
+}
+  a {
+    display: inline-block;
+    background: #202050;
+    color: #00ccff;
+    padding: 12px 25px;
+    border: 2px solid #00ccff;
+    border-radius: 10px;
+    text-decoration: none;
+    margin: 20px;
+    transition: 0.3s;
+}
+
+a:hover {
+    background : #00ccff;
+    color: black;
+  }
+  
+  h1 {
+    color: #ff3333;
+    text-shadow:
+        0 0 5px red,
+        0 0 15px red,
+        0 0 30px #ff0000;
+    letter-spacing: 3px;
+  }
+ body {
+    animation: fadeIn 1.2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+    }
+  
 </style>  
 </head>
 
-<body style="background:#0b0b0b; color:white; text-align:center;">
+<body>
 
     <h1 style="color:red;">ANIME WORLD</h1>
 
@@ -29,10 +124,9 @@
     <h2>Anime Gallery</h2>
     <div class="gallery">
       <img 
-src="https://placehold.co/300x400?text=Tanjiro+Kamado"
+src="https://placehold.co/200x280?text=Tanjiro+Kamado"
 alt="Tanjiro Kamado"
-width="200"
->
+width="200"  
 >
 <img src="https://placehold.co/200x280?text=Nezuko" alt="Nezuko">
 <img src="https://placehold.co/200x280?text=Zenitsu" alt="Zenitsu">
@@ -42,7 +136,39 @@ width="200"
     <p id="animeInfo">
       
     </p>
+  
+  <h2>Genre</h2>
+<p id="animeGenre"></p>
 
+<h2>Story</h2>
+<p id="animeStory"></p>
+  
+  <h2>Rate This Anime</h2>
+
+<div id="rating">
+    <span onclick="rateAnime(1)">⭐</span>
+    <span onclick="rateAnime(2)">⭐</span>
+    <span onclick="rateAnime(3)">⭐</span>
+    <span onclick="rateAnime(4)">⭐</span>
+    <span onclick="rateAnime(5)">⭐</span>
+</div>
+
+<p id="ratingMessage">Give your rating!</p>
+  
+<h2>Write Your Review</h2>
+
+<textarea id="reviewText"
+placeholder="Write your opinion about this anime..."
+rows="4"></textarea>
+
+<br><br>
+
+<button onclick="saveReview()">Submit Review</button>
+
+<div id="reviewList"></div>
+
+  <br><br>
+  
     <a href="index.html" style="color:red;">
         Back to Home
     </a>
@@ -54,26 +180,35 @@ width="200"
         let name = "";
         let info = "";
       let gallery = "";
+let genre = "";
+let story = "";
+      
+   if (anime === "demon-slayer") {
+    gallery = `
+        <img src="Screenshot_20261208-233731.jpg"
+        alt="Tanjiro Kamado">
 
-   if (anime === "demon-slayer") {gallery = `
-   <img 
-src="https://placehold.co/300x400?text=Tanjiro"
-alt="Tanjiro Kamado"
->
-   <img src="https://placehold.co/200x280?text=Nezuko" alt="Nezuko">
-    <img src="https://placehold.co/200x280?text=Zenitsu" alt="Zenitsu">
-    <img src="https://placehold.co/200x280?text=Inosuke" alt="Inosuke">
+        <img src="Screenshot_20261208-200245_1.jpg"
+        alt="Nezuko Kamado">
+
+        <img src="Screenshot_20261208-200250_1.jpg"
+        alt="Zenitsu Agatsuma">
+
+        <img src="Screenshot_20261208-200255_1.jpg"
+        alt="Inosuke Hashibira">
     `;
-  name = "Demon Slayer";
-                                  
+
+    name = "Demon Slayer";
+
     info = `
     Release Year: 2019
 
-    Genre: Action, Fantasy
-
     Main Character: Tanjiro Kamado
+    `;
 
-    Story:
+    genre = "Action, Fantasy";
+
+    story = `
     Tanjiro Kamado begins a journey
     to save his sister Nezuko and
     fight against demons.
@@ -88,17 +223,18 @@ alt="Tanjiro Kamado"
 `;
     name = "Attack on Titan";
 
-    info = `
-    Release Year: 2013
+info = `
+Release Year: 2013
 
-    Genre: Action, Dark Fantasy
+Main Character: Eren Yeager
+`;
 
-    Main Character: Eren Yeager
+genre = "Action, Dark Fantasy";
 
-    Story:
-    Humanity lives behind huge walls
-    to protect themselves from Titans.
-    `;
+story = `
+Humanity lives behind huge walls
+to protect themselves from Titans.
+`;
         }
 
         else if (anime === "naruto") {gallery = `
@@ -107,25 +243,179 @@ alt="Tanjiro Kamado"
 <img src="https://placehold.co/200x280?text=Sakura" alt="Sakura">
 <img src="https://placehold.co/200x280?text=Kakashi" alt="Kakashi">
 `;
-    name = "Naruto";
+  name = "Naruto";
+
+info = `
+Release Year: 2002
+
+Main Character: Naruto Uzumaki
+`;
+
+genre = "Action, Adventure";
+
+story = `
+Naruto is a young ninja who dreams
+of becoming the strongest leader
+of his village.
+`;  
+        }
+          
+      else if (anime === "death-note") {
+    name = "Death Note";
+
+    gallery = `
+    <img src="https://placehold.co/200x280?text=Light+Yagami" alt="Light Yagami">
+    <img src="https://placehold.co/200x280?text=L" alt="L">
+    <img src="https://placehold.co/200x280?text=Misa" alt="Misa">
+    <img src="https://placehold.co/200x280?text=Ryuk" alt="Ryuk">
+    `;
 
     info = `
-    Release Year: 2002
+    Release Year: 2006
 
-    Genre: Action, Adventure
-
-    Main Character: Naruto Uzumaki
-
-    Story:
-    Naruto is a young ninja who dreams
-    of becoming the strongest leader
-    of his village.
+    Main Character: Light Yagami
     `;
-        }
 
+    genre = "Mystery, Thriller";
+
+    story = `
+    A mysterious notebook gives Light
+    Yagami the power to change the world.
+    `;
+      }
+    
+        
+else if (anime === "jujutsu-kaisen") {
+    name = "Jujutsu Kaisen";
+
+    gallery = `
+    <img src="https://placehold.co/200x280?text=Yuji" alt="Yuji Itadori">
+    <img src="https://placehold.co/200x280?text=Gojo" alt="Satoru Gojo">
+    <img src="https://placehold.co/200x280?text=Megumi" alt="Megumi Fushiguro">
+    <img src="https://placehold.co/200x280?text=Nobara" alt="Nobara Kugisaki">
+    `;
+
+    info = `
+    Release Year: 2020
+
+    Main Character: Yuji Itadori
+    `;
+
+    genre = "Action, Supernatural";
+
+    story = `
+    Yuji joins a school of sorcerers
+    to fight dangerous curses.
+    `;
+}
+  
+   else if (anime === "tokyo-revengers") {
+    name = "Tokyo Revengers";
+
+    gallery = `
+    <img src="https://placehold.co/200x280?text=Takemichi" alt="Takemichi Hanagaki">
+    <img src="https://placehold.co/200x280?text=Mikey" alt="Manjiro Sano">
+    <img src="https://placehold.co/200x280?text=Draken" alt="Ken Ryuguji">
+    <img src="https://placehold.co/200x280?text=Chifuyu" alt="Chifuyu Matsuno">
+    `;
+
+    info = `
+    Release Year: 2021
+
+    Main Character: Takemichi Hanagaki
+    `;
+
+    genre = "Action, Drama, Time Travel";
+
+    story = `
+    Takemichi travels back in time
+    to change the future and save
+    the people he cares about.
+    `;
+    }
+      
+   else if (anime === "one-piece") {
+    name = "One Piece";
+
+    gallery = `
+    <img src="https://placehold.co/200x280?text=Luffy" alt="Monkey D. Luffy">
+    <img src="https://placehold.co/200x280?text=Zoro" alt="Roronoa Zoro">
+    <img src="https://placehold.co/200x280?text=Nami" alt="Nami">
+    <img src="https://placehold.co/200x280?text=Sanji" alt="Vinsmoke Sanji">
+    `;
+
+    info = `
+    Release Year: 1999
+
+    Main Character: Monkey D. Luffy
+    `;
+
+    genre = "Action, Adventure";
+
+    story = `
+    Luffy begins an adventure to find
+    the legendary treasure called One Piece.
+    `;
+      }
+      
         document.getElementById("animeName").innerText = name;
         document.getElementById("animeInfo").innerText = info;
+      document.getElementById("animeGenre").innerText = genre;
+document.getElementById("animeStory").innerText = story;
       document.querySelector(".gallery").innerHTML = gallery;
+
+document.querySelectorAll(".gallery img").forEach(function(img) {
+    let caption = document.createElement("p");
+    caption.innerText = img.alt;
+    img.after(caption);
+});
+
+      function rateAnime(stars) {
+    localStorage.setItem("rating-" + anime, stars);
+
+    document.getElementById("ratingMessage").innerText =
+        "You rated this anime " + stars + " stars!";
+}
+
+let savedRating = localStorage.getItem("rating-" + anime);
+
+if (savedRating) {
+    document.getElementById("ratingMessage").innerText =
+        "Your saved rating: " + savedRating + " stars!";
+}
+ function saveReview() {
+    let review = document.getElementById("reviewText").value;
+
+    if (review.trim() === "") {
+        alert("Please write a review!");
+        return;
+    }
+
+    let reviews = JSON.parse(localStorage.getItem("reviews-" + anime)) || [];
+
+    reviews.push(review);
+
+    localStorage.setItem("reviews-" + anime, JSON.stringify(reviews));
+
+    document.getElementById("reviewText").value = "";
+
+    showReviews();
+}
+
+function showReviews() {
+    let reviews = JSON.parse(localStorage.getItem("reviews-" + anime)) || [];
+
+    document.getElementById("reviewList").innerHTML = "";
+
+      reviews.forEach(function(review) {
+        let p = document.createElement("p");
+        p.innerText = review;
+        document.getElementById("reviewList").appendChild(p);
+    });
+}
+
+showReviews();   
+      
     </script>
 
 </body>
