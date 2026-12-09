@@ -1,195 +1,231 @@
-</body>
-</html>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>ANIME World</title>
+    <title>ANIME WORLD</title>
 
     <style>
-      nav {
-    background-color: #202038;
-    padding: 18px;
-    border-radius: 10px;
-}
-
-nav a {
-    color: #00ccff;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
-}
         body {
-            background-color: #101020;
+            background-color: #0b0b0b;
             color: white;
+            font-family: Arial, sans-serif;
             text-align: center;
-            font-family: Arial;
+        }
+
+        nav {
+            background-color: #1a0000;
+            padding: 18px;
+            border: 1px solid red;
+            border-radius: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: red;
         }
 
         h1 {
-            color: #00ccff;
-            margin-top: 100px;
+            color: #ff2020;
+            text-shadow: 0 0 12px red;
+            margin-top: 50px;
+        }
+
+        h2 {
+            color: #ff3030;
         }
 
         p {
             color: #cccccc;
             font-size: 18px;
-        }.anime {
-    background-color: #202038;
-    padding: 15px;
-    margin: 20px auto;
-    border-radius: 15px;
-    width: 220px;
-    box-shadow: 0 0 12px #00ccff;
-}
+        }
 
-.anime img {
-    width: 100%;
-    border-radius: 10px;
-}
+        #search {
+            width: 80%;
+            max-width: 400px;
+            padding: 13px;
+            margin: 20px auto;
+            border: 2px solid red;
+            border-radius: 8px;
+            background-color: #202020;
+            color: white;
+            font-size: 16px;
+        }
 
-      body {
-    background-color: #0b0b0b;
-    color: white;
-    font-family: Arial, sans-serif;
-}
+        .anime {
+            background-color: #1a1a1a;
+            border: 1px solid #ff2020;
+            box-shadow: 0 0 12px #660000;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 12px;
+            width: 220px;
+            transition: 0.3s;
+        }
 
-h1 {
-    color: #ff2020;
-    text-shadow: 0 0 12px red;
-}
+        .anime:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px red;
+        }
 
-h2 {
-    color: #ff3030;
-}
+        .anime img {
+            width: 100%;
+            border-radius: 10px;
+        }
 
-nav {
-    background-color: #1a0000;
-    padding: 18px;
-    border: 1px solid #ff2020;
-}
+        .anime p {
+            color: #bbbbbb;
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
-}
+        .anime a {
+            display: inline-block;
+            background: #cc0000;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
 
-nav a:hover {
-    color: red;
-}
-
-.anime {
-    background-color: #1a1a1a;
-    border: 1px solid #ff2020;
-    box-shadow: 0 0 12px #660000;
-    padding: 15px;
-    margin: 20px auto;
-    border-radius: 12px;
-    width: 220px;
-}
-      .anime {
-    transition: 0.3s;
-}
-
-.anime:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 25px red;
-}
-      header {
-    background: linear-gradient(to right, #200000, #080808);
-    padding: 25px;
-    border-bottom: 2px solid red;
-    text-align: center;
-}
-
-header p {
-    color: #cccccc;
-    letter-spacing: 3px;
-}
-
-      .anime p {
-    color: #bbbbbb;
-    font-size: 14px;
-    line-height: 1.5;
-      }
-      .anime a {
-    display: inline-block;
-    background: #cc0000;
-    color: white;
-    padding: 10px 18px;
-    text-decoration: none;
-    border-radius: 6px;
-    margin-top: 10px;
-      }
+        header {
+            background: linear-gradient(to right, #200000, #080808);
+            padding: 25px;
+            border-bottom: 2px solid red;
+        }
     </style>
 </head>
 
 <body>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#popular">Anime</a>
-    <a href="#about">About</a>
-  </nav>
 
-    <h1>ANIME World</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#popular">Anime</a>
+        <a href="#about">About</a>
+    </nav>
 
-    <p>Explore the World of Anime!</p>
-<h2>Popular Anime</h2>
-  
-<div id="popular">
-<div class="anime">
-    <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974700523/demon-slayer-kimetsu-no-yaiba-vol-1-9781974700523_hr.jpg">
-    <h2>Demon Slayer</h2>
-  <p>A story of courage, family and demons.</p>
-  <a href="details.html?anime=demon-slayer">
-    View Details
-  </a>
-</div>
+    <header>
+        <h1>ANIME WORLD</h1>
+        <p>Explore the World of Anime!</p>
+    </header>
 
-<div class="anime">
-    <img src="https://production.image.azuki.co/dbbce4fb-a8e3-4813-8fb4-418bdde97eba/800_5-7.webp">
-    <h2>Attack on Titan</h2>
-  <p>Humanity fights for survival against Titans.</p>
-  <a href="details.html?anime=attack-on-titan">
-    View Details
-  </a>
-</div>
+    <!-- Search Bar -->
+    <input type="text" id="search"
+    placeholder="Search your anime..."
+    onkeyup="searchAnime()">
 
-<div class="anime">
-    <img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781569319000_9781569319000_lg.jpg">
-    <h2>Naruto</h2>
-  <p>The journey of a young ninja.</p>
-  <a href="details.html?anime=naruto">
-    View Details
-  </a>
-</div>
-</div>
+    <h2>Popular Anime</h2>
 
-  <div id="about">
-    <h2>About ANIME World</h2>
-    <p>Welcome to the World of Anime!</p>
-  </div>
-  
-<input type="text" id="search"
-placeholder="Search your anime..."
-onkeyup="searchAnime()">
+    <div id="popular">
 
-<script>
-function searchAnime() {
-    let input = document.getElementById("search").value.toLowerCase();
-    let anime = document.querySelectorAll(".anime");
+        <div class="anime">
+            <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974700523/demon-slayer-kimetsu-no-yaiba-vol-1-9781974700523_hr.jpg">
 
-    anime.forEach(function(item) {
-        let name = item.innerText.toLowerCase();
+            <h2>Demon Slayer</h2>
+            <p>A story of courage, family and demons.</p>
 
-        if (name.includes(input)) {
-            item.style.display = "block";
-        } else {
-            item.style.display = "none";
+            <a href="details.html?anime=demon-slayer">
+                View Details
+            </a>
+        </div>
+
+        <div class="anime">
+            <img src="https://production.image.azuki.co/dbbce4fb-a8e3-4813-8fb4-418bdde97eba/800_5-7.webp">
+
+            <h2>Attack on Titan</h2>
+            <p>Humanity fights for survival against Titans.</p>
+
+            <a href="details.html?anime=attack-on-titan">
+                View Details
+            </a>
+        </div>
+
+        <div class="anime">
+            <img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781569319000_9781569319000_lg.jpg">
+
+            <h2>Naruto</h2>
+            <p>The journey of a young ninja.</p>
+
+            <a href="details.html?anime=naruto">
+                View Details
+            </a>
+        </div>
+
+      <div class="anime">
+    <img src="https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg">
+
+    <h2>Death Note</h2>
+
+    <p>A thrilling story about a mysterious notebook.</p>
+
+    <a href="details.html?anime=death-note">
+        View Details
+    </a>
+      </div>
+
+      <div class="anime">
+    <img src="https://upload.wikimedia.org/wikipedia/en/4/46/Jujutsu_kaisen.jpg">
+
+    <h2>Jujutsu Kaisen</h2>
+
+    <p>A story of sorcerers fighting powerful curses.</p>
+
+    <a href="details.html?anime=jujutsu-kaisen">
+        View Details
+    </a>
+      </div>
+
+      <div class="anime">
+    <img src="https://production.image.azuki.co/e1cee560-7fef-4162-8061-d386fb98e2cc/800_5-7.webp">
+    <h2>Tokyo Revengers</h2>
+
+    <p>A story of friendship, gangs and time travel.</p>
+
+    <a href="details.html?anime=tokyo-revengers">
+        View Details
+    </a>
+      </div>
+
+      <div class="anime">
+    <img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781569319017_9781569319017_lg.jpg">
+
+    <h2>One Piece</h2>
+
+    <p>A young pirate's adventure to find the ultimate treasure.</p>
+
+    <a href="details.html?anime=one-piece">
+        View Details
+    </a>
+      </div>
+      
+    </div>
+
+    <div id="about">
+        <h2>About ANIME WORLD</h2>
+        <p>Welcome to the World of Anime!</p>
+    </div>
+
+    <script>
+        function searchAnime() {
+            let input = document.getElementById("search").value.toLowerCase();
+            let anime = document.querySelectorAll(".anime");
+
+            anime.forEach(function(item) {
+                let name = item.innerText.toLowerCase();
+
+                if (name.includes(input)) {
+                    item.style.display = "block";
+                } else {
+                    item.style.display = "none";
+                }
+            });
         }
-    });
-}
-</script>
+    </script>
+
 </body>
 </html>
