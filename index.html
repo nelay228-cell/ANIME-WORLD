@@ -16,7 +16,14 @@ html {
 
 body {
     margin: 0;
-    background: #090909;
+    background: linear-gradient(
+        135deg,
+        #080014,
+        #160b2b,
+        #241044,
+        #0b0618
+    );
+    background-attachment: fixed;
     color: white;
     font-family: Arial, sans-serif;
 }
@@ -24,27 +31,19 @@ body {
 /* HEADER */
 
 .top-header {
-    background: linear-gradient(120deg, #260000,
-
-#090909);
-
-padding: 20px;
-
-display: flex;
-
-justify-content: space-between;
-
-align-items: center;
-
-border-bottom: 1px solid red;
-
+    background: linear-gradient(120deg, #241044, #080014);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #8b5cf6;
 }
 
 .logo {
-    color: #ff2020;
+    color: #c4a1ff;
     font-size: 29px;
     font-weight: bold;
-    text-shadow: 0 0 12px red;
+    text-shadow: 0 0 12px #8b5cf6;
 }
 
 .menu-btn {
@@ -58,12 +57,12 @@ border-bottom: 1px solid red;
 /* NAVIGATION */
 
 nav {
-    background: #160000;
+    background: #160b2b;
     display: flex;
     justify-content: center;
     gap: 28px;
     padding: 15px;
-    border-bottom: 1px solid #550000;
+    border-bottom: 1px solid #55358b;
 }
 
 nav a {
@@ -73,13 +72,13 @@ nav a {
 }
 
 nav a:hover {
-    color: red;
+    color: #c4a1ff;
 }
 
 /* HERO */
 
 .hero {
-    min-height: 650px;
+    min-height: calc(100vh - 120px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -89,8 +88,8 @@ nav a:hover {
 
     background-image:
         linear-gradient(
-            rgba(0,0,0,0.45),
-            rgba(0,0,0,0.65)
+            rgba(0,0,0,0.35),
+            rgba(0,0,0,0.50)
         ),
         url("https://raw.githubusercontent.com/nelay228-cell/ANIME-WORLD/main/Screenshot_20261213-201006_1.jpg");
 
@@ -100,21 +99,23 @@ nav a:hover {
 }
 
 .hero h1 {
-    color: #ff2525;
+    color: #d8baff;
     font-size: 38px;
-    text-shadow: 0 0 18px red;
+    text-shadow: 0 0 18px #8b5cf6;
     margin-bottom: 10px;
 }
 
 .hero p {
-    color: #ddd;
+    color: #eee;
     font-size: 17px;
 }
 
 .hero-text {
-    color: #aaa;
+    color: #ddd;
     margin: 25px 0;
 }
+
+/* SEARCH */
 
 #search {
     width: 80%;
@@ -128,9 +129,13 @@ nav a:hover {
     outline: none;
 }
 
+#search::placeholder {
+    color: #ddd;
+}
+
 #search:focus {
-    border-color: red;
-    box-shadow: 0 0 15px #a90000;
+    border-color: #c4a1ff;
+    box-shadow: 0 0 15px #8b5cf6;
 }
 
 /* FEATURED */
@@ -140,12 +145,12 @@ nav a:hover {
     padding: 28px 20px;
     text-align: center;
     border-radius: 18px;
-    background: linear-gradient(120deg, #260000, #17112b);
-    border: 1px solid #6e1717;
+    background: linear-gradient(120deg, #241044, #17112b);
+    border: 1px solid #7045a5;
 }
 
 .featured span {
-    color: #ff7777;
+    color: #c4a1ff;
     font-weight: bold;
     letter-spacing: 2px;
 }
@@ -162,7 +167,7 @@ nav a:hover {
 
 .featured a {
     display: inline-block;
-    background: #d00000;
+    background: #7040b5;
     color: white;
     text-decoration: none;
     padding: 12px 22px;
@@ -174,7 +179,7 @@ nav a:hover {
 
 .section-title {
     text-align: center;
-    color: #ff3030;
+    color: #c4a1ff;
     margin: 40px 0 25px;
     font-size: 27px;
 }
@@ -189,8 +194,8 @@ nav a:hover {
 }
 
 .anime {
-    background: linear-gradient(145deg, #202020, #100000);
-    border: 1px solid #8b0000;
+    background: linear-gradient(145deg, #241044, #10091c);
+    border: 1px solid #7040a5;
     border-radius: 15px;
     padding: 12px;
     text-align: center;
@@ -200,8 +205,8 @@ nav a:hover {
 
 .anime:hover {
     transform: translateY(-7px);
-    border-color: red;
-    box-shadow: 0 0 20px #770000;
+    border-color: #c4a1ff;
+    box-shadow: 0 0 20px #55358b;
 }
 
 .anime img {
@@ -212,7 +217,7 @@ nav a:hover {
 }
 
 .anime h2 {
-    color: #ff3030;
+    color: #c4a1ff;
     font-size: 21px;
 }
 
@@ -224,7 +229,7 @@ nav a:hover {
 
 .anime a {
     display: inline-block;
-    background: #c90000;
+    background: #7040b5;
     color: white;
     padding: 11px 20px;
     text-decoration: none;
@@ -234,8 +239,8 @@ nav a:hover {
 }
 
 .anime a:hover {
-    background: red;
-    box-shadow: 0 0 12px red;
+    background: #8b5cf6;
+    box-shadow: 0 0 12px #8b5cf6;
 }
 
 /* ABOUT */
@@ -244,12 +249,12 @@ nav a:hover {
     margin-top: 50px;
     padding: 40px 15px;
     text-align: center;
-    background: #160000;
-    border-top: 1px solid red;
+    background: #160b2b;
+    border-top: 1px solid #7040a5;
 }
 
 #about h2 {
-    color: #ff3030;
+    color: #c4a1ff;
 }
 
 #about p {
@@ -259,11 +264,11 @@ nav a:hover {
 /* FOOTER */
 
 footer {
-    background: #050505;
+    background: #080014;
     padding: 30px 15px;
     text-align: center;
-    color: #888;
-    border-top: 1px solid #333;
+    color: #aaa;
+    border-top: 1px solid #55358b;
 }
 
 .footer-links {
@@ -278,7 +283,7 @@ footer {
 }
 
 .footer-links a:hover {
-    color: red;
+    color: #c4a1ff;
 }
 
 footer p {
@@ -288,6 +293,7 @@ footer p {
 /* MOBILE */
 
 @media (max-width: 600px) {
+
     .logo {
         font-size: 24px;
     }
@@ -338,6 +344,7 @@ footer p {
         font-size: 23px;
     }
 }
+
 </style>
 </head>
 
@@ -364,6 +371,7 @@ footer p {
 <!-- HERO -->
 
 <header class="hero">
+
     <h1>ANIME WORLD</h1>
 
     <p>Explore the World of Anime!</p>
@@ -378,11 +386,13 @@ footer p {
         placeholder="Search your anime..."
         onkeyup="searchAnime()"
     >
+
 </header>
 
 <!-- FEATURED -->
 
 <div class="featured">
+
     <span>★ FEATURED SECTION ★</span>
 
     <h2>Welcome to ANIME WORLD</h2>
@@ -393,6 +403,7 @@ footer p {
     </p>
 
     <a href="#popular">Explore Anime</a>
+
 </div>
 
 <!-- ANIME -->
@@ -455,17 +466,26 @@ footer p {
 <!-- ABOUT -->
 
 <div id="about">
+
     <h2>About ANIME WORLD</h2>
+
     <p>Welcome to ANIME WORLD!</p>
+
     <p>Explore your favourite anime and characters.</p>
-    <p><a href="about.html" style="color:red;">Read More About Us</a></p>
+
+    <p>
+        <a href="about.html" style="color:#c4a1ff;">
+            Read More About Us
+        </a>
+    </p>
+
 </div>
 
 <!-- FOOTER -->
 
 <footer>
 
-    <h2 style="color:#ff3030;">ANIME WORLD</h2>
+    <h2 style="color:#c4a1ff;">ANIME WORLD</h2>
 
     <div class="footer-links">
         <a href="index.html">Home</a>
@@ -482,10 +502,12 @@ footer p {
 <script>
 
 function searchAnime() {
+
     let input = document.getElementById("search").value.toLowerCase();
     let anime = document.querySelectorAll(".anime");
 
     anime.forEach(function(item) {
+
         let name = item.innerText.toLowerCase();
 
         if (name.includes(input)) {
@@ -493,6 +515,7 @@ function searchAnime() {
         } else {
             item.style.display = "none";
         }
+
     });
 }
 
@@ -507,4 +530,4 @@ function closeMenu() {
 </script>
 
 </body>
-    </html>
+</html>
