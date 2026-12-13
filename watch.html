@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Watch Anime - ANIME WORLD</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #10051f, #241044, #3b1766);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 15px;
+}
+
+h1 {
+    color: #c4a1ff;
+    text-shadow: 0 0 12px #8b5cf6;
+}
+
+h2 {
+    color: #d8b4fe;
+}
+
+.video-box {
+    background: #160d25;
+    padding: 12px;
+    border: 2px solid #a78bfa;
+    border-radius: 12px;
+    margin: 20px auto;
+    max-width: 750px;
+}
+
+video {
+    width: 100%;
+    border-radius: 8px;
+    background: black;
+}
+
+/* Season Dropdown */
+
+.season-dropdown {
+    max-width: 750px;
+    margin: 15px auto;
+    position: relative;
+}
+
+.season-toggle {
+    background: #6d28d9;
+    color: white;
+    border: 2px solid #c4a1ff;
+    border-radius: 10px;
+    padding: 15px;
+    width: 100%;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.season-options {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.season-options.show {
+    display: flex;
+}
+
+.season-box {
+    background: #291642;
+    color: white;
+    border: 2px solid #a78bfa;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: left;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+.season-box.active {
+    background: #8b5cf6;
+}
+
+.episode-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 750px;
+}
+
+.episode-btn {
+    background: #302044;
+    color: white;
+    border: 1px solid #a78bfa;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.episode-btn.active {
+    background: #8b5cf6;
+}
+
+.back-btn {
+    display: inline-block;
+    background: #6d28d9;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>ANIME WORLD</h1>
+
+<h2 id="animeTitle">Watch Anime</h2>
+
+<div class="video-box">
+
+    <video id="animeVideo" controls>
+        Your browser does not support video.
+    </video>
+
+    <p id="videoMessage">Select an episode to watch.</p>
+
+</div>
+
+<h2>Seasons</h2>
+
+<div class="season-dropdown">
+
+    <button class="season-toggle" onclick="toggleSeasons()">
+        <span id="selectedSeasonText">Select Season</span>
+        <span id="dropdownArrow">▼</span>
+    </button>
+
+    <div id="seasonOptions" class="season-options"></div>
+
+</div>
+
+<h2>Episodes</h2>
+
+<div id="episodeList" class="episode-list"></div>
+
+<a href="index.html" class="back-btn">
+← Back to Home
+</a>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const anime = params.get("anime");
+
+const animeData = {
+
+    "demon-slayer": {
+        name: "Demon Slayer",
+        seasons: {
+            "Season 01": 26,
+            "Season 02": 18,
+            "Season 03": 6,
+            "Season 04": 6
+        }
+    },
+
+    "attack-on-titan": {
+        name: "Attack on Titan",
+        seasons: {
+            "Season 01": 6,
+            "Season 02": 6,
+            "Season 03": 6,
+            "Season 04": 6
+        }
+    },
+
+    "naruto": {
+        name: "Naruto",
+        seasons: {
+            "Season 01": 6,
+            "Season 02": 6,
+            "Season 03": 6
+        }
+    },
+
+    "death-note": {
+        name: "Death Note",
+        seasons: {
+            "Season 01": 6
+        }
+    },
+
+    "jujutsu-kaisen": {
+        name: "Jujutsu Kaisen",
+        seasons: {
+            "Season 01": 6,
+            "Season 02": 6
+        }
+    },
+
+    "tokyo-revengers": {
+        name: "Tokyo Revengers",
+        seasons: {
+            "Season 01": 6,
+            "Season 02": 6
+        }
+    },
+
+    "one-piece": {
+        name: "One Piece",
+        seasons: {
+            "Season 01": 6
+        }
+    }
+
+};
+
+const currentAnime = animeData[anime];
+
+document.getElementById("animeTitle").innerText =
+    currentAnime ? currentAnime.name : "Watch Anime";
+
+const seasonOptions = document.getElementById("seasonOptions");
+
+let selectedSeason = "";
+
+function toggleSeasons() {
+
+    seasonOptions.classList.toggle("show");
+
+    const arrow = document.getElementById("dropdownArrow");
+
+    arrow.innerText = seasonOptions.classList.contains("show")
+        ? "▲"
+        : "▼";
+}
+
+function loadSeasons() {
+
+    seasonOptions.innerHTML = "";
+
+    if (!currentAnime) {
+        seasonOptions.innerText = "Anime not found.";
+        return;
+    }
+
+    Object.keys(currentAnime.seasons).forEach(season => {
+
+        const button = document.createElement("button");
+
+        button.className = "season-box";
+        button.textContent = season;
+
+        button.onclick = function() {
+
+            selectedSeason = season;
+
+            document.getElementById("selectedSeasonText").innerText = season;
+
+            document.querySelectorAll(".season-box")
+                .forEach(box => box.classList.remove("active"));
+
+            button.classList.add("active");
+
+            seasonOptions.classList.remove("show");
+
+            document.getElementById("dropdownArrow").innerText = "▼";
+
+            loadEpisodes();
+        };
+
+        seasonOptions.appendChild(button);
+
+    });
+
+    const firstSeason = seasonOptions.querySelector(".season-box");
+
+    if (firstSeason) {
+        firstSeason.click();
+    }
+}
+
+function loadEpisodes() {
+
+    const totalEpisodes = currentAnime.seasons[selectedSeason];
+
+    const episodeList = document.getElementById("episodeList");
+
+    episodeList.innerHTML = "";
+
+    for (let i = 1; i <= totalEpisodes; i++) {
+
+        const button = document.createElement("button");
+
+        button.className = "episode-btn";
+        button.textContent = String(i).padStart(2, "0");
+
+        button.onclick = function() {
+            selectEpisode(this, selectedSeason, i);
+        };
+
+        episodeList.appendChild(button);
+    }
+}
+
+function selectEpisode(button, season, episode) {
+
+    document.querySelectorAll(".episode-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    document.getElementById("videoMessage").innerText =
+        season + " - Episode " +
+        String(episode).padStart(2, "0") +
+        " selected. Video link not added yet.";
+
+}
+
+loadSeasons();
+
+</script>
+
+</body>
+</html>
