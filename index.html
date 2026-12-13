@@ -6,23 +6,13 @@
 <title>ANIME WORLD</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
-    background: linear-gradient(
-        135deg,
-        #080014,
-        #160b2b,
-        #241044,
-        #0b0618
-    );
+    background: linear-gradient(135deg,#080014,#160b2b,#241044,#0b0618);
     background-attachment: fixed;
     color: white;
     font-family: Arial, sans-serif;
@@ -31,7 +21,7 @@ body {
 /* HEADER */
 
 .top-header {
-    background: linear-gradient(120deg, #241044, #080014);
+    background: linear-gradient(120deg,#241044,#080014);
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -71,9 +61,7 @@ nav a {
     font-weight: bold;
 }
 
-nav a:hover {
-    color: #c4a1ff;
-}
+nav a:hover { color: #c4a1ff; }
 
 /* HERO */
 
@@ -85,14 +73,9 @@ nav a:hover {
     align-items: center;
     text-align: center;
     padding: 30px 15px;
-
     background-image:
-        linear-gradient(
-            rgba(0,0,0,0.35),
-            rgba(0,0,0,0.50)
-        ),
+        linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.50)),
         url("https://raw.githubusercontent.com/nelay228-cell/ANIME-WORLD/main/Screenshot_20261213-201006_1.jpg");
-
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -105,15 +88,9 @@ nav a:hover {
     margin-bottom: 10px;
 }
 
-.hero p {
-    color: #eee;
-    font-size: 17px;
-}
+.hero p { color: #eee; font-size: 17px; }
 
-.hero-text {
-    color: #ddd;
-    margin: 25px 0;
-}
+.hero-text { color: #ddd; margin: 25px 0; }
 
 /* SEARCH */
 
@@ -121,17 +98,15 @@ nav a:hover {
     width: 80%;
     max-width: 400px;
     padding: 15px;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(0,0,0,0.35);
     color: white;
-    border: 2px solid rgba(255, 255, 255, 0.7);
+    border: 2px solid rgba(255,255,255,0.7);
     border-radius: 40px;
     font-size: 18px;
     outline: none;
 }
 
-#search::placeholder {
-    color: #ddd;
-}
+#search::placeholder { color: #ddd; }
 
 #search:focus {
     border-color: #c4a1ff;
@@ -145,7 +120,7 @@ nav a:hover {
     padding: 28px 20px;
     text-align: center;
     border-radius: 18px;
-    background: linear-gradient(120deg, #241044, #17112b);
+    background: linear-gradient(120deg,#241044,#17112b);
     border: 1px solid #7045a5;
 }
 
@@ -155,15 +130,9 @@ nav a:hover {
     letter-spacing: 2px;
 }
 
-.featured h2 {
-    font-size: 27px;
-    margin: 15px 0;
-}
+.featured h2 { font-size: 27px; margin: 15px 0; }
 
-.featured p {
-    color: #ccc;
-    line-height: 1.6;
-}
+.featured p { color: #ccc; line-height: 1.6; }
 
 .featured a {
     display: inline-block;
@@ -184,9 +153,40 @@ nav a:hover {
     font-size: 27px;
 }
 
+/* CATEGORY FILTER */
+
+.category-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 15px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.category-btn {
+    background: #241044;
+    color: white;
+    border: 1px solid #7040a5;
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: #8b5cf6;
+    border-color: #c4a1ff;
+    box-shadow: 0 0 12px #7040b5;
+}
+
 #popular {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
     gap: 22px;
     padding: 15px 5%;
     max-width: 1200px;
@@ -194,7 +194,7 @@ nav a:hover {
 }
 
 .anime {
-    background: linear-gradient(145deg, #241044, #10091c);
+    background: linear-gradient(145deg,#241044,#10091c);
     border: 1px solid #7040a5;
     border-radius: 15px;
     padding: 12px;
@@ -243,6 +243,14 @@ nav a:hover {
     box-shadow: 0 0 12px #8b5cf6;
 }
 
+#noResults {
+    display: none;
+    text-align: center;
+    color: #d8baff;
+    padding: 25px;
+    font-size: 17px;
+}
+
 /* ABOUT */
 
 #about {
@@ -253,13 +261,8 @@ nav a:hover {
     border-top: 1px solid #7040a5;
 }
 
-#about h2 {
-    color: #c4a1ff;
-}
-
-#about p {
-    color: #ccc;
-}
+#about h2 { color: #c4a1ff; }
+#about p { color: #ccc; }
 
 /* FOOTER */
 
@@ -271,9 +274,7 @@ footer {
     border-top: 1px solid #55358b;
 }
 
-.footer-links {
-    margin: 15px 0;
-}
+.footer-links { margin: 15px 0; }
 
 .footer-links a {
     color: #ddd;
@@ -282,21 +283,14 @@ footer {
     display: inline-block;
 }
 
-.footer-links a:hover {
-    color: #c4a1ff;
-}
+.footer-links a:hover { color: #c4a1ff; }
 
-footer p {
-    font-size: 13px;
-}
+footer p { font-size: 13px; }
 
 /* MOBILE */
 
-@media (max-width: 600px) {
-
-    .logo {
-        font-size: 24px;
-    }
+@media (max-width:600px) {
+    .logo { font-size: 24px; }
 
     nav {
         display: none;
@@ -305,61 +299,46 @@ footer p {
         gap: 20px;
     }
 
-    nav.show {
-        display: flex;
-    }
+    nav.show { display: flex; }
 
-    .hero h1 {
-        font-size: 31px;
+    .hero h1 { font-size: 31px; }
+
+    .category-filter { gap: 8px; }
+
+    .category-btn {
+        padding: 9px 12px;
+        font-size: 12px;
     }
 
     #popular {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 12px;
         padding: 10px;
     }
 
-    .anime {
-        padding: 8px;
-    }
+    .anime { padding: 8px; }
 
-    .anime img {
-        height: 180px;
-    }
+    .anime img { height: 180px; }
 
-    .anime h2 {
-        font-size: 17px;
-    }
-
-    .anime p {
-        font-size: 12px;
-    }
+    .anime h2 { font-size: 17px; }
+    .anime p { font-size: 12px; }
 
     .anime a {
         padding: 9px 10px;
         font-size: 12px;
     }
 
-    .featured h2 {
-        font-size: 23px;
-    }
+    .featured h2 { font-size: 23px; }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <div class="top-header">
     <div class="logo">ANIME WORLD</div>
-
-    <button class="menu-btn"
-    onclick="toggleMenu()">☰</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
 </div>
-
-<!-- NAVIGATION -->
 
 <nav id="navbar">
     <a href="#">Home</a>
@@ -368,93 +347,106 @@ footer p {
     <a href="contact.html">Contact</a>
 </nav>
 
-<!-- HERO -->
-
 <header class="hero">
-
     <h1>ANIME WORLD</h1>
-
     <p>Explore the World of Anime!</p>
-
-    <div class="hero-text">
-        Discover Your Favourite Anime
-    </div>
+    <div class="hero-text">Discover Your Favourite Anime</div>
 
     <input
         type="text"
         id="search"
         placeholder="Search your anime..."
-        onkeyup="searchAnime()"
+        oninput="filterAnime()"
     >
-
 </header>
 
-<!-- FEATURED -->
-
 <div class="featured">
-
     <span>★ FEATURED SECTION ★</span>
-
     <h2>Welcome to ANIME WORLD</h2>
-
     <p>
         Explore amazing anime, discover
         characters and enjoy their stories.
     </p>
-
     <a href="#popular">Explore Anime</a>
-
 </div>
-
-<!-- ANIME -->
 
 <h2 class="section-title">🔥 Popular Anime</h2>
 
+<!-- CATEGORY BUTTONS -->
+
+<div class="category-filter">
+
+    <button class="category-btn active"
+    onclick="selectCategory('all',this)">All Anime</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('action',this)">⚔️ Action</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('fantasy',this)">✨ Fantasy</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('adventure',this)">🌍 Adventure</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('dark-fantasy',this)">🌑 Dark Fantasy</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('thriller',this)">🔍 Thriller</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('supernatural',this)">👻 Supernatural</button>
+
+    <button class="category-btn"
+    onclick="selectCategory('drama',this)">🎭 Drama</button>
+
+</div>
+
 <div id="popular">
 
-    <div class="anime">
+    <div class="anime" data-category="action fantasy">
         <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781974700523/demon-slayer-kimetsu-no-yaiba-vol-1-9781974700523_hr.jpg">
         <h2>Demon Slayer</h2>
         <p>A story of courage, family and demons.</p>
         <a href="details.html?anime=demon-slayer">View Details</a>
     </div>
 
-    <div class="anime">
+    <div class="anime" data-category="action dark-fantasy">
         <img src="https://production.image.azuki.co/dbbce4fb-a8e3-4813-8fb4-418bdde97eba/800_5-7.webp">
         <h2>Attack on Titan</h2>
         <p>Humanity fights for survival against Titans.</p>
         <a href="details.html?anime=attack-on-titan">View Details</a>
     </div>
 
-    <div class="anime">
+    <div class="anime" data-category="action adventure">
         <img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781569319000_9781569319000_lg.jpg">
         <h2>Naruto</h2>
         <p>The journey of a young ninja.</p>
         <a href="details.html?anime=naruto">View Details</a>
     </div>
 
-    <div class="anime">
+    <div class="anime" data-category="thriller supernatural">
         <img src="https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg">
         <h2>Death Note</h2>
         <p>A thrilling story about a mysterious notebook.</p>
         <a href="details.html?anime=death-note">View Details</a>
     </div>
 
-    <div class="anime">
+    <div class="anime" data-category="action supernatural">
         <img src="https://upload.wikimedia.org/wikipedia/en/4/46/Jujutsu_kaisen.jpg">
         <h2>Jujutsu Kaisen</h2>
         <p>A story of sorcerers fighting powerful curses.</p>
         <a href="details.html?anime=jujutsu-kaisen">View Details</a>
     </div>
 
-    <div class="anime">
+    <div class="anime" data-category="action drama">
         <img src="https://production.image.azuki.co/e1cee560-7fef-4162-8061-d386fb98e2cc/800_5-7.webp">
         <h2>Tokyo Revengers</h2>
         <p>A story of friendship, gangs and time travel.</p>
         <a href="details.html?anime=tokyo-revengers">View Details</a>
     </div>
 
-    <div class="anime">
+    <div class="anime" data-category="action adventure">
         <img src="https://d28hgpri8am2if.cloudfront.net/book_images/cvr9781569319017_9781569319017_lg.jpg">
         <h2>One Piece</h2>
         <p>A young pirate's adventure to find the ultimate treasure.</p>
@@ -463,28 +455,20 @@ footer p {
 
 </div>
 
-<!-- ABOUT -->
+<p id="noResults">No anime found. Try another search or category.</p>
 
 <div id="about">
-
     <h2>About ANIME WORLD</h2>
-
     <p>Welcome to ANIME WORLD!</p>
-
     <p>Explore your favourite anime and characters.</p>
-
     <p>
         <a href="about.html" style="color:#c4a1ff;">
             Read More About Us
         </a>
     </p>
-
 </div>
 
-<!-- FOOTER -->
-
 <footer>
-
     <h2 style="color:#c4a1ff;">ANIME WORLD</h2>
 
     <div class="footer-links">
@@ -494,29 +478,53 @@ footer p {
     </div>
 
     <p>© 2026 ANIME WORLD | All Rights Reserved</p>
-
 </footer>
-
-<!-- JAVASCRIPT -->
 
 <script>
 
-function searchAnime() {
+let selectedCategory = "all";
+
+function filterAnime() {
 
     let input = document.getElementById("search").value.toLowerCase();
-    let anime = document.querySelectorAll(".anime");
+    let animeCards = document.querySelectorAll(".anime");
+    let visibleCount = 0;
 
-    anime.forEach(function(item) {
+    animeCards.forEach(function(card) {
 
-        let name = item.innerText.toLowerCase();
+        let name = card.innerText.toLowerCase();
+        let categories = card.dataset.category.split(" ");
 
-        if (name.includes(input)) {
-            item.style.display = "block";
+        let matchesSearch = name.includes(input);
+
+        let matchesCategory =
+            selectedCategory === "all" ||
+            categories.includes(selectedCategory);
+
+        if (matchesSearch && matchesCategory) {
+            card.style.display = "";
+            visibleCount++;
         } else {
-            item.style.display = "none";
+            card.style.display = "none";
         }
 
     });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+function selectCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".category-btn").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    filterAnime();
 }
 
 function toggleMenu() {
