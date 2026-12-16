@@ -519,16 +519,14 @@ function onYouTubeIframeAPIReady() {
 
             onStateChange: function(event) {
 
-                // ভিডিও শেষ হলে পরের Episode
-                if (event.data === YT.PlayerState.ENDED) {
+    // YouTube ভিডিও শেষ হলে
+    if (event.data === 0) {
 
-                    playNextEpisode();
+        playNextEpisode();
 
-                }
+    }
 
             }
-
-        }
 
     });
 
