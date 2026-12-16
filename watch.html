@@ -307,10 +307,16 @@ function loadSeasons() {
     const firstSeason = seasonOptions.querySelector(".season-box");
 
     if (firstSeason) {
-        firstSeason.click();
+    firstSeason.click();
+
+    const firstEpisode =
+        document.querySelector(".episode-btn");
+
+    if (firstEpisode) {
+        firstEpisode.click();
+    }
     }
 }
-
 function loadEpisodes() {
 
     const totalEpisodes = currentAnime.seasons[selectedSeason];
