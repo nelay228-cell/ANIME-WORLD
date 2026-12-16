@@ -7,6 +7,10 @@
 <title>Watch Anime - ANIME WORLD</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     background: linear-gradient(135deg, #10051f, #241044, #3b1766);
     color: white;
@@ -14,6 +18,7 @@ body {
     text-align: center;
     margin: 0;
     padding: 15px;
+    min-height: 100vh;
 }
 
 h1 {
@@ -34,18 +39,23 @@ h2 {
     max-width: 750px;
 }
 
-.video-box iframe {
+#animeVideo {
     width: 100%;
     aspect-ratio: 16 / 9;
-    border: none;
-    border-radius: 8px;
     background: black;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#animeVideo iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
 }
 
 .season-dropdown {
     max-width: 750px;
     margin: 15px auto;
-    position: relative;
 }
 
 .season-toggle {
@@ -135,13 +145,7 @@ h2 {
 
 <div class="video-box">
 
-    <iframe
-        id="animeVideo"
-        src=""
-        title="Anime Video Player"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-    </iframe>
+    <div id="animeVideo"></div>
 
     <p id="videoMessage">Select an episode to watch.</p>
 
@@ -238,34 +242,40 @@ const animeData = {
 
 // অনুমোদিত ভিডিওর Embed Link
 const videoLinks = {
+
     "attack-on-titan": {
+
         "Season 01": {
             1: "https://www.youtube.com/embed/tKkHaK8MozI",
             2: "https://www.youtube.com/embed/9MwufdbrmX4"
         }
+
     }
+
 };
 
 const currentAnime = animeData[anime];
 
-document.getElementById("animeTitle").innerText =
-    currentAnime ? currentAnime.name : "Watch Anime";
-
 const seasonOptions = document.getElementById("seasonOptions");
 
 let selectedSeason = "";
+let selectedEpisode = 0;
+
+let player = null;
+let playerReady = false;
+
+document.getElementById("animeTitle").innerText =
+    currentAnime ? currentAnime.name : "Watch Anime";
 
 function toggleSeasons() {
 
     seasonOptions.classList.toggle("show");
 
-    const arrow = document.getElementById("dropdownArrow");
-
-    arrow.innerText = seasonOptions.classList.contains("show")
-        ? "▲"
-        : "▼";
+    document.getElementById("dropdownArrow").innerText =
+        seasonOptions.classList.contains("show") ? "▲" : "▼";
 }
 
+// Season লোড
 function loadSeasons() {
 
     seasonOptions.innerHTML = "";
@@ -298,25 +308,32 @@ function loadSeasons() {
             document.getElementById("dropdownArrow").innerText = "▼";
 
             loadEpisodes();
+
         };
 
         seasonOptions.appendChild(button);
 
     });
 
+    // প্রথম Season অটোমেটিক সিলেক্ট
     const firstSeason = seasonOptions.querySelector(".season-box");
 
     if (firstSeason) {
-    firstSeason.click();
 
-    const firstEpisode =
-        document.querySelector(".episode-btn");
+        firstSeason.click();
 
-    if (firstEpisode) {
-        firstEpisode.click();
+        // প্রথম Episode অটোমেটিক সিলেক্ট
+        const firstEpisode = document.querySelector(".episode-btn");
+
+        if (firstEpisode) {
+            firstEpisode.click();
+        }
+
     }
-    }
+
 }
+
+// Episode লোড
 function loadEpisodes() {
 
     const totalEpisodes = currentAnime.seasons[selectedSeason];
@@ -325,7 +342,7 @@ function loadEpisodes() {
 
     episodeList.innerHTML = "";
 
-    document.getElementById("animeVideo").src = "";
+    selectedEpisode = 0;
 
     document.getElementById("videoMessage").innerText =
         "Select an episode to watch.";
@@ -342,9 +359,21 @@ function loadEpisodes() {
         };
 
         episodeList.appendChild(button);
+
     }
+
 }
 
+// YouTube Video ID বের করা
+function getVideoId(url) {
+
+    const match = url.match(/youtube\.com\/embed\/([^?&]+)/);
+
+    return match ? match[1] : null;
+
+}
+
+// নির্বাচিত Episode চালানো
 function selectEpisode(button, season, episode) {
 
     document.querySelectorAll(".episode-btn")
@@ -352,37 +381,165 @@ function selectEpisode(button, season, episode) {
 
     button.classList.add("active");
 
+    selectedSeason = season;
+    selectedEpisode = episode;
+
+    playCurrentEpisode();
+
+}
+
+// বর্তমান Episode চালানো
+function playCurrentEpisode() {
+
     const videoUrl =
         videoLinks[anime] &&
-        videoLinks[anime][season] &&
-        videoLinks[anime][season][episode];
+        videoLinks[anime][selectedSeason] &&
+        videoLinks[anime][selectedSeason][selectedEpisode];
 
-    const videoPlayer = document.getElementById("animeVideo");
+    if (!videoUrl) {
 
-    if (videoUrl) {
-
-        videoPlayer.src = videoUrl;
-
-        document.getElementById("videoMessage").innerText =
-            season + " - Episode " +
-            String(episode).padStart(2, "0");
-
-    } else {
-
-        videoPlayer.src = "";
+        if (playerReady && player) {
+            player.stopVideo();
+        }
 
         document.getElementById("videoMessage").innerText =
-            season + " - Episode " +
-            String(episode).padStart(2, "0") +
+            selectedSeason + " - Episode " +
+            String(selectedEpisode).padStart(2, "0") +
             " - Video link not added yet.";
 
+        return;
+
+    }
+
+    const videoId = getVideoId(videoUrl);
+
+    if (!videoId) {
+        document.getElementById("videoMessage").innerText =
+            "Invalid video link.";
+        return;
+    }
+
+    document.getElementById("videoMessage").innerText =
+        selectedSeason + " - Episode " +
+        String(selectedEpisode).padStart(2, "0");
+
+    // Player তৈরি হয়ে গেলে ভিডিও চালানো
+    if (playerReady && player) {
+        player.loadVideoById(videoId);
     }
 
 }
 
+// পরের Episode চালানো
+function playNextEpisode() {
+
+    if (!currentAnime || !selectedSeason || !selectedEpisode) {
+        return;
+    }
+
+    const seasonNames = Object.keys(currentAnime.seasons);
+
+    const currentSeasonIndex = seasonNames.indexOf(selectedSeason);
+
+    const totalEpisodes = currentAnime.seasons[selectedSeason];
+
+    // একই Season-এর পরের Episode
+    if (selectedEpisode < totalEpisodes) {
+
+        const nextEpisode = selectedEpisode + 1;
+
+        const nextButton =
+            document.querySelectorAll(".episode-btn")[nextEpisode - 1];
+
+        if (nextButton) {
+            nextButton.click();
+        }
+
+        return;
+
+    }
+
+    // পরের Season-এর প্রথম Episode
+    if (currentSeasonIndex < seasonNames.length - 1) {
+
+        const nextSeasonButton =
+            document.querySelectorAll(".season-box")[currentSeasonIndex + 1];
+
+        if (nextSeasonButton) {
+
+            nextSeasonButton.click();
+
+            const firstEpisode =
+                document.querySelector(".episode-btn");
+
+            if (firstEpisode) {
+                firstEpisode.click();
+            }
+
+        }
+
+        return;
+
+    }
+
+    document.getElementById("videoMessage").innerText =
+        "All episodes completed!";
+
+}
+
+// YouTube API Player তৈরি
+function onYouTubeIframeAPIReady() {
+
+    if (!document.getElementById("animeVideo")) {
+        return;
+    }
+
+    player = new YT.Player("animeVideo", {
+
+        width: "100%",
+        height: "100%",
+
+        playerVars: {
+            autoplay: 0,
+            controls: 1,
+            rel: 0,
+            playsinline: 1
+        },
+
+        events: {
+
+            onReady: function() {
+
+                playerReady = true;
+
+                // আগে Episode সিলেক্ট করা থাকলে সেটি চালানো
+                playCurrentEpisode();
+
+            },
+
+            onStateChange: function(event) {
+
+                // ভিডিও শেষ হলে পরের Episode
+                if (event.data === YT.PlayerState.ENDED) {
+
+                    playNextEpisode();
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+// API-এর অপেক্ষা না করেই Season ও Episode লোড
 loadSeasons();
 
 </script>
+
+<script src="https://www.youtube.com/iframe_api"></script>
 
 </body>
 </html>
