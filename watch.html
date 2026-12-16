@@ -34,13 +34,13 @@ h2 {
     max-width: 750px;
 }
 
-video {
+.video-box iframe {
     width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
     border-radius: 8px;
     background: black;
 }
-
-/* Season Dropdown */
 
 .season-dropdown {
     max-width: 750px;
@@ -135,9 +135,13 @@ video {
 
 <div class="video-box">
 
-    <video id="animeVideo" controls>
-        Your browser does not support video.
-    </video>
+    <iframe
+        id="animeVideo"
+        src=""
+        title="Anime Video Player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+    </iframe>
 
     <p id="videoMessage">Select an episode to watch.</p>
 
@@ -175,55 +179,70 @@ const animeData = {
         name: "Demon Slayer",
         seasons: {
             "Season 01": 2,
+            "Season 02": 1,
+            "Season 03": 1,
+            "Season 04": 1
         }
     },
 
     "attack-on-titan": {
         name: "Attack on Titan",
         seasons: {
-            "Season 01": 2,
-            
+            "Season 01": 6,
+            "Season 02": 6,
+            "Season 03": 6,
+            "Season 04": 6
         }
     },
 
     "naruto": {
         name: "Naruto",
         seasons: {
-            "Season 01": 2,
-            
+            "Season 01": 6,
+            "Season 02": 6,
+            "Season 03": 6
         }
     },
 
     "death-note": {
         name: "Death Note",
         seasons: {
-            "Season 01": 2,
+            "Season 01": 6
         }
     },
 
     "jujutsu-kaisen": {
         name: "Jujutsu Kaisen",
         seasons: {
-            "Season 01": 2,
-    
+            "Season 01": 6,
+            "Season 02": 6
         }
     },
 
     "tokyo-revengers": {
         name: "Tokyo Revengers",
         seasons: {
-            "Season 01": 2,
-        
+            "Season 01": 6,
+            "Season 02": 6
         }
     },
 
     "one-piece": {
         name: "One Piece",
         seasons: {
-            "Season 01": 2,
+            "Season 01": 6
         }
     }
 
+};
+
+// অনুমোদিত ভিডিওর Embed Link
+const videoLinks = {
+    "attack-on-titan": {
+        "Season 01": {
+            1: "https://www.youtube.com/embed/tKkHaK8MozI"
+        }
+    }
 };
 
 const currentAnime = animeData[anime];
@@ -299,6 +318,11 @@ function loadEpisodes() {
 
     episodeList.innerHTML = "";
 
+    document.getElementById("animeVideo").src = "";
+
+    document.getElementById("videoMessage").innerText =
+        "Select an episode to watch.";
+
     for (let i = 1; i <= totalEpisodes; i++) {
 
         const button = document.createElement("button");
@@ -321,10 +345,31 @@ function selectEpisode(button, season, episode) {
 
     button.classList.add("active");
 
-    document.getElementById("videoMessage").innerText =
-        season + " - Episode " +
-        String(episode).padStart(2, "0") +
-        " selected. Video link not added yet.";
+    const videoUrl =
+        videoLinks[anime] &&
+        videoLinks[anime][season] &&
+        videoLinks[anime][season][episode];
+
+    const videoPlayer = document.getElementById("animeVideo");
+
+    if (videoUrl) {
+
+        videoPlayer.src = videoUrl;
+
+        document.getElementById("videoMessage").innerText =
+            season + " - Episode " +
+            String(episode).padStart(2, "0");
+
+    } else {
+
+        videoPlayer.src = "";
+
+        document.getElementById("videoMessage").innerText =
+            season + " - Episode " +
+            String(episode).padStart(2, "0") +
+            " - Video link not added yet.";
+
+    }
 
 }
 
